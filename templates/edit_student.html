@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Student</h2>
+<form method="post">
+    <label for="name">Name:</label>
+    <input type="text" name="name" value="{{ student.name }}" required>
+    <label for="surname">Surname:</label>
+    <input type="text" name="surname" value="{{ student.surname }}" required>
+    <label for="sex">Sex:</label>
+    <select name="sex" required>
+        <option value="Male" {% if student.sex == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if student.sex == 'Female' %}selected{% endif %}>Female</option>
+        <option value="Other" {% if student.sex == 'Other' %}selected{% endif %}>Other</option>
+    </select>
+    <label for="dob">Date of Birth:</label>
+    <input type="date" name="dob" value="{{ student.dob }}" required>
+    <label for="status">Status:</label>
+    <input type="text" name="status" value="{{ student.status }}" required>
+    <button type="submit">Update Student</button>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %} {% block content %}
+<h2>Add Student</h2>
+<form method="post">
+  <label for="name">Name:</label>
+  <input type="text" name="name" required />
+  <label for="surname">Surname:</label>
+  <input type="text" name="surname" required />
+  <label for="sex">Sex:</label>
+  <select name="sex" required>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+  </select>
+  <label for="dob">Date of Birth:</label>
+  <input type="date" name="dob" required />
+  <label for="status">Status:</label>
+  <input type="text" name="status" required />
+  <button type="submit">Add Student</button>
+</form>
+{% endblock %}

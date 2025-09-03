@@ -1,0 +1,60 @@
+{% extends 'base.html' %} {% block content %}
+<h2>Students</h2>
+<form
+  method="post"
+  action="/students/search"
+  style="
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  "
+>
+  <label for="search_query" style="margin-bottom: 0.5rem"
+    >Enter Student ID to Retrieve:</label
+  >
+  <div style="display: flex; width: 100%; gap: 0.5rem">
+    <input
+      type="number"
+      name="search_query"
+      id="search_query"
+      required
+      style="flex-grow: 1"
+    />
+    <button type="submit" style="flex-shrink: 0">Search</button>
+  </div>
+</form>
+
+<a href="/students/add"><button>Add Student</button></a>
+
+{% if student_result %}
+<h3>Student Details</h3>
+<table>
+  <tr>
+    <th>ID</th>
+    <td>{{ student_result.id }}</td>
+  </tr>
+  <tr>
+    <th>Name</th>
+    <td>{{ student_result.name }}</td>
+  </tr>
+  <tr>
+    <th>Surname</th>
+    <td>{{ student_result.surname }}</td>
+  </tr>
+  <tr>
+    <th>Sex</th>
+    <td>{{ student_result.sex }}</td>
+  </tr>
+  <tr>
+    <th>DOB</th>
+    <td>{{ student_result.dob }}</td>
+  </tr>
+  <tr>
+    <th>Status</th>
+    <td>{{ student_result.status }}</td>
+  </tr>
+</table>
+{% elif search_attempted %}
+<p style="color: red">No student found with that ID.</p>
+{% endif %} {% endblock %}
